@@ -1,0 +1,21 @@
+.board {
+    position: relative;
+    height: 700px;
+}
+
+.pin {
+    position: absolute;
+    width: 180px;
+    padding: 15px;
+    border: 1px solid #00ff88;
+    background: #121212;
+}
+
+.server::after {
+    content: "";
+    position: absolute;
+    width: 250px;
+    height: 2px;
+    background: red;
+    transform: rotate(20deg);
+}

@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="de">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>CHRISTMAS.exe | Incident 2412</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/logbook.css">
+</head>
+
+<body>
+    <div class="scanline"></div>
+    <div class="app">
+        <header class="header">
+            <div class="logo glitch" data-text="CHRISTMAS.exe">CHRISTMAS.exe</div>
+
+            <div class="status">INCIDENT 2412</div>
+        </header>
+        <aside class="sidebar">
+            <button class="nav-button" id="start-btn">Start</button>
+            <button class="nav-button" id="fall-btn">Fälle</button>
+            <button class="nav-button" id="final-btn">Beweisstücke</button>
+            <button class="nav-button" id="ermittler-btn">Ermittler-Logbuch</button>
+        </aside>
+
+        <main class="main-content">
+            <div class="case-window">
+                <h2>ERMITTLERLOGBUCH</h2>
+                <div id="investigation-log"></div>
+            </div>
+
+            <div class="suspect-board">
+                <div class="suspect-card">
+                    <h3>Weihnachtsmann</h3>
+                    <p>Status: Untersucht</p>
+
+                    <label>
+                        <input type="checkbox">Ausschließen</label>
+                </div>
+
+                <div class="suspect-card">
+                    <h3>Chef-Elf</h3>
+                    <p>Status: Verdächtig</p>
+                </div>
+
+            </div>
+
+            <div id="logbook-stats"></div>
+            <div id="investigation-log"></div>
+
+            <div class="board">
+                <div class="pin server">SERVERLOG</div>
+                <div class="pin elf">CHEF-ELF</div>
+                <div class="pin malware">CHRISTMAS.EXE</div>
+            </div>
+
+            <h3>Gesammelte Tokens</h3>
+            <div id="token-list"></div>
+
+        </main>
+
+        <aside class="system-panel">
+            <h2>SYSTEM</h2>
+            <div class="info-box">
+                <span>Current Day</span>
+                <strong id="current-day"></strong>
+            </div>
+
+            <div class="info-box" id="investigator-box">
+                <span>Ermittler</span>
+                <strong id="investigator-name">Unbekannt</strong>
+            </div>
+
+            <div class="info-box">
+                <span>Cases Solved</span>
+                <strong id="solved-count">0 / 24</strong>
+            </div>
+
+            <div class="info-box" id="beweis-box">
+                <span>Beweisstücke</span>
+                <strong id="evidence-count">0/4</strong>
+            </div>
+
+            <div class="info-box">
+                <span>Status</span>
+                <strong>ACTIVE</strong>
+            </div>
+
+            <div class="info-box">
+                <span>Next Case Unlock</span>
+                <strong id="countdown">Loading...</strong>
+            </div>
+
+        </aside>
+        <div id="evidence-modal" class="modal hidden">
+            <div class="modal-content">
+
+                <h2>BEWEISSTÜCKE</h2>
+
+                <p>Gefundene Codes eingeben</p>
+
+                <div class="evidence-inputs">
+                    <input id="evidence1" maxlength="1">
+                    <input id="evidence2" maxlength="1">
+                    <input id="evidence3" maxlength="1">
+                    <input id="evidence4" maxlength="1">
+                </div>
+
+                <div class="modal-buttons">
+                    <button id="save-evidence" class="evidence-btn">SPEICHERN</button>
+                    <button id="close-evidence" class="evidence-btn close-btn">SCHLIESSEN</button>
+                </div>
+
+            </div>
+        </div>
+
+        <div id="investigator-modal" class="modal hidden">
+            <div class="modal-content">
+                <h2>ERMITTLER PROFIL</h2>
+                <br>
+                <input class="input-fenster" type="text" id="investigator-input" placeholder="Name eingeben">
+                <br><br>
+                <button id="save-investigator" class="evidence-btn">SPEICHERN</button>
+                <button id="close-investigator" class="evidence-btn">SCHLIESSEN</button>
+            </div>
+        </div>
+
+        <div id="terminal-resizer"></div>
+        <footer class="terminal">
+            <div class="terminal-window">
+                <pre id="terminal-output"></pre>
+                <div class="terminal-input-area">
+                    <span class="prompt">></span>
+                    <input type="text" id="answer-input" placeholder="Antwort eingeben">
+                    <button id="submit-answer">SEND</button>
+                </div>
+            </div>
+        </footer>
+
+    </div>
+
+    <script type="module" src="js/logbook.js"></script>
+</body>
+
+</html>

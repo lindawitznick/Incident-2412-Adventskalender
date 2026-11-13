@@ -1,0 +1,22 @@
+        footer.terminal {
+            height: 180px;
+            margin-top: auto;
+            align-self: end;
+        }
+
+        #ergebnis-text h1 {
+            color: #00ff88;
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        #ergebnis-text h2 {
+            color: #ff204e;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        #ergebnis-text p {
+            text-align: center;
+            margin-bottom: 10px;
+        }
