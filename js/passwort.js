@@ -1,4 +1,7 @@
 import { loadSidebarData } from "./shared.js";
+
+let decoderAttempts = Number(localStorage.getItem("decoderAttempts")) || 0;
+
 const evidence = JSON.parse(localStorage.getItem("evidence")) || [];
 const correctEvidence =
 
@@ -85,20 +88,20 @@ document.querySelectorAll(".t9-key").forEach(button => {
 
 });
 
-document
-    .getElementById("delete-key").addEventListener("click", () => {
+document.getElementById("delete-key").addEventListener("click", () => {
 
-        clearTimeout(timeout);
+    clearTimeout(timeout);
 
-        if (currentKey) {
-            currentKey = null;
-            currentIndex = 0;
+    if (currentKey) {
+        currentKey = null;
+        currentIndex = 0;
+        display.textContent = word;
 
-        } else {
-            word = word.slice(0, -1);
-            display.textContent = word;
-        }
-    });
+    } else {
+        word = word.slice(0, -1);
+        display.textContent = word;
+    }
+});
 
 
 
@@ -110,16 +113,72 @@ document.getElementById("check-word").addEventListener("click", () => {
     commitLetter();
 
     if (word.toUpperCase() === "SOFA") {
+        localStorage.setItem("incidentSolved", "true");
+        localStorage.removeItem("decoderAttempts");
+
+        const suspect = localStorage.getItem("selectedSuspect");
+        let suspectResult = "";
+        if (suspect === "X") {
+              suspectResult =`  <p>
+            Hauptverdächtiger korrekt identifiziert.
+        </p>
+
+        <p>
+            SUBJEKT X wurde erfolgreich
+            rekonstruiert.
+        </p>`
+
+        } else {
+           suspectResult = `
+        <p>
+            Hauptverdächtiger falsch identifiziert.
+        </p>
+
+        <p>
+            Ihre Auswahl:
+            <strong>${suspect || "KEINE"}</strong>
+        </p>
+
+        <p>
+            Tatsächlicher Verantwortlicher:
+            <strong>SUBJEKT X</strong>
+        </p>`
+        }
+
         ergebnisText.innerHTML = `
         <h2>INCIDENT 2412 GELÖST</h2>
-        
-        <p> CHRISTMAS.exe war kein Angriff</p>
+        ${suspectResult}
+        <p>CHRISTMAS.exe war kein Angriff</p>
         <p>Das Geschenk befindet sich:</p>
         
         <h1>UNTER DEM SOFA</h1>
         <br>`;
 
+
     } else {
+        decoderAttempts++;
+        localStorage.setItem("decoderAttempts", decoderAttempts);
+        const remaining = 3 - decoderAttempts;
+
+        if (decoderAttempts >= 3) {
+
+            localStorage.removeItem("decoderUnlocked");
+            localStorage.removeItem("decoderAttempts");
+
+            ergebnisText.innerHTML = `<h2>ZUGRIFF GESPERRT</h2>
+        <p>
+            Zu viele Fehlversuche.</p>
+        <p>
+            Der Decoder wurde deaktiviert.
+        </p>
+        <p>
+            Kehren Sie zur Fallakte zurück.
+        </p>`;
+
+            ergebnisModal.classList.remove("hidden");
+            return;
+        }
+
         ergebnisText.innerHTML = `
         <h2>ENTSCHLÜSSELUNG FEHLGESCHLAGEN</h2>
         
@@ -130,7 +189,9 @@ document.getElementById("check-word").addEventListener("click", () => {
         
         <p>Überprüfen Sie erneut die Beweisstücke</p>
         
-        <h2><strong>1</strong> Versuch übrig</h2>
+        <h2>
+        <strong>${remaining}</strong>
+        Versuche übrig</h2>
         
         <p>Selbstzerstörungscountdown läuft:  0:10</p>`
 
@@ -153,5 +214,6 @@ if (savedInvestigator && document.getElementById("investigator-name")) {
 
     document.getElementById("investigator-name").textContent = savedInvestigator;
 }
+
 
 loadSidebarData();

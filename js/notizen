@@ -1,0 +1,272 @@
+SUBJEKT A-17
+Spezialgebiet: Serverlogs, Monitoring, Diagnosesysteme
+
+Fälle 1-6 (ROOT)
+------------------------------------------
+Case 2 – Kritische Einträge
+INTERNE NOTIZ
+ 
+Die Manipulation betrifft mehrere
+Logdateien gleichzeitig.
+ 
+Kenntnisse über die Protokollstruktur
+waren vermutlich erforderlich.
+-----------------------------------------
+Case 5 – Die Textprüfung
+INTERNE NOTIZ
+
+Mehrere Einträge wurden absichtlich
+verändert.
+
+Der Verantwortliche scheint Erfahrung
+mit Analysewerkzeugen zu besitzen.
+---------------------------------------
+Case 6 – Wochenabschluss
+AUSWERTUNG
+
+SUBJEKT A-17 bleibt weiterhin relevant.
+
+Die aktuellen Erkenntnisse widersprechen
+nicht den bekannten Fähigkeiten dieses Subjekts.
+----------------------------------------------
+=============================================================
+SUBJEKT B-03
+Spezialgebiet: Login, Benutzerkonten, Authentifizierung
+
+Fälle 7-12 (FISCHER)
+---------------------------------------------------------
+Case 8 – Zurück ins Textformat
+INTERNE NOTIZ
+
+Ein Entwicklerprofil wurde aktiv genutzt.
+
+Die Herkunft des Zugriffs konnte
+noch nicht bestätigt werden.
+---------------------------------------------------------------
+Case 10 – Das erste Treffer-Prinzip
+INTERNE NOTIZ
+
+Mehrere Hinweise deuten auf ein
+Profil hin, das nicht seinem
+eigentlichen Besitzer zugeordnet
+werden kann.
+----------------------------------------------------
+Case 12 – Wochenabschluss
+AUSWERTUNG
+
+Die Verwendung eines Profils allein
+beweist keine Täterschaft.
+
+Die Person hinter dem Zugriff
+bleibt unbekannt.
+---------------------------------------------
+=============================================================
+SUBJEKT C-21
+Spezialgebiet: Backups, Wiederherstellungen, Infrastruktur
+
+Fälle 13-18 (OBJECT)
+-----------------------------------------------------
+Case 14 – Der neueste Eintrag zuerst
+INTERNE NOTIZ
+
+Mehrere alte Datensätze wurden
+ins System zurückgespielt.
+
+Der Täter verfügte über Kenntnisse
+früherer Systemstände.
+------------------------------------------------------
+Case 17 – Der letzte Commit
+INTERNE NOTIZ
+
+Die Commit-Historie verweist auf
+eine geplante Wiederherstellung.
+
+Die Maßnahme wurde nicht spontan
+durchgeführt.
+-------------------------------------------------------
+Case 18 – Wochenabschluss
+AUSWERTUNG
+
+Mehrere technische Bereiche wurden
+gleichzeitig genutzt.
+
+Backup-Systeme allein erklären
+den Vorfall nicht vollständig.
+=================================================
+SUBJEKT X
+Spezialgebiet: Unbekannt
+
+Fälle 19-24 (Finale)
+--------------------------------------------------
+Case 19 – Die Rekursion
+INTERNE NOTIZ
+
+Bestimmte Spuren führen zu keiner
+bekannten Personalakte.
+--------------------------------------------
+Case 21 – Doppelte Systeme
+INTERNE NOTIZ
+
+Mehrere Aktivitäten konnten keinem
+registrierten Benutzerprofil
+zugeordnet werden.
+---------------------------------------
+Case 23 – Die Caesar-Verschlüsselung
+INTERNE NOTIZ
+
+Die letzte Nachricht scheint
+bewusst verborgen worden zu sein.
+
+Die Person hinter OBJECT wollte
+gefunden werden.
+--------------------------------------
+Case 24 – Incident 2412
+ABSCHLIESSENDE NOTIZ
+
+Die Untersuchung deutet darauf hin,
+dass mindestens ein bislang
+unbekanntes Subjekt beteiligt war.
+
+Die Ermittlungsakte ist bereit für
+eine finale Bewertung.
+
+==============================================
+============================================
+Ausschlusslogik für die Verdächtigenakte
+
+Nach Case 6:
+-----------------------------
+SUBJEKT C-21
+→ KEIN ROOT-ZUGRIFF
+
+Nach Case 12:
+-------------------------------
+SUBJEKT B-03
+→ FALSCHE SPUR
+
+Nach Case 18:
+---------------------------
+SUBJEKT A-17
+→ ALIBI BESTÄTIGT
+
+Dann bleibt für das Finale:
+--------------------------------
+SUBJEKT X
+STATUS: UNBEKANNT
+
+übrig.
+
+document
+    .querySelectorAll(".suspect-card").forEach(card => {
+
+        const suspectId =  card.id;
+
+        const buttons =
+            card.querySelectorAll(
+                "[data-status]"
+            );
+
+        buttons.forEach(button => {
+
+            button.addEventListener(
+                "click",
+                () => {
+
+                    const status =
+                        button.dataset.status;
+
+                    localStorage.setItem(
+                        suspectId,
+                        status
+                    );
+
+                    card.dataset.status =
+                        status;
+
+                    updateSuspectCard(
+                        card,
+                        status
+                    );
+
+                }
+            );
+
+        });
+
+        const savedStatus =
+            localStorage.getItem(
+                suspectId
+            );
+
+        if (savedStatus) {
+
+            updateSuspectCard(
+                card,
+                savedStatus
+            );
+        }
+
+    });
+
+    function updateSuspectCard(
+    card,
+    status
+) {
+
+    card.classList.remove(
+        "is-suspect",
+        "is-watch",
+        "is-excluded"
+    );
+
+    if (status === "active") {
+
+        card.classList.add(
+            "is-suspect"
+        );
+    }
+
+    if (status === "watch") {
+
+        card.classList.add(
+            "is-watch"
+        );
+    }
+
+    if (status === "excluded") {
+
+        card.classList.add(
+            "is-excluded"
+        );
+    }
+}
+
+const suspectA =
+    localStorage.getItem(
+        "suspect-a"
+    );
+
+const suspectB =
+    localStorage.getItem(
+        "suspect-b"
+    );
+
+const suspectC =
+    localStorage.getItem(
+        "suspect-c"
+    );
+
+const suspectX =
+    localStorage.getItem(
+        "suspect-x"
+    );
+
+if (
+    suspectA === "excluded" &&
+    suspectB === "excluded" &&
+    suspectC === "excluded" &&
+    suspectX === "active"
+) {
+
+    // richtige Ermittlung
+}

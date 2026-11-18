@@ -195,7 +195,7 @@ AUTHORIZATION TOKEN:
 
 Melden Sie diesen Token dem Fallleiter.
 `;
-scrollTerminal();
+scrollTerminalToBottom();
 
         } else if (currentChallenge.id === 12) {
             localStorage.setItem("token2", "DEV_03_FISCHER");
@@ -214,7 +214,7 @@ Zusätzlicher Hinweis gefunden:
 Die Herkunft dieses Begriffs ist derzeit unbekannt.
 
 Melden Sie DEV_03_FISCHER dem Fallleiter..`;
-scrollTerminal();
+scrollTerminalToBottom();
 
         } else if (currentChallenge.id === 18) {
             localStorage.setItem("token3", "OBJECT_RESTORED");
@@ -229,7 +229,7 @@ FORENSIC TOKEN:
 >>OBJECT_RESTORED
 
 Melden Sie diesen Token dem Fallleiter.`;
-scrollTerminal();
+scrollTerminalToBottom();
         } else if (currentChallenge.id === 24) {
             output.textContent +=
 
@@ -243,7 +243,7 @@ FINAL ACCESS CODE ACCEPTED.
 >>LOCATION UNLOCKED.
 
 MISSION COMPLETE.`;
-scrollTerminal();
+scrollTerminalToBottom();
         } else {
 
             output.textContent += `
@@ -254,7 +254,7 @@ Antwort korrekt.
 
 Erkenntnis gespeichert.
 `;
-scrollTerminal();
+scrollTerminalToBottom();
 
         }
     } else {
@@ -266,7 +266,7 @@ scrollTerminal();
 
 Falsche Antwort.
 `;
-scrollTerminal();
+scrollTerminalToBottom();
         if (attempts === 2) {
             output.textContent += `
 

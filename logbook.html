@@ -11,18 +11,24 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="css/main.css">
     <link rel="stylesheet" href="css/logbook.css">
 </head>
 
 <body>
+
     <div class="scanline"></div>
+
     <div class="app">
+
+        <!-- HEADER -->
         <header class="header">
             <div class="logo glitch" data-text="CHRISTMAS.exe">CHRISTMAS.exe</div>
-
             <div class="status">INCIDENT 2412</div>
         </header>
+
+        <!-- SIDEBAR -->
         <aside class="sidebar">
             <button class="nav-button" id="start-btn">Start</button>
             <button class="nav-button" id="fall-btn">Fälle</button>
@@ -30,49 +36,282 @@
             <button class="nav-button" id="ermittler-btn">Ermittler-Logbuch</button>
         </aside>
 
+        <!-- MAIN CONTENT -->
         <main class="main-content">
-            <div class="case-window">
-                <h2>ERMITTLERLOGBUCH</h2>
-                <div id="investigation-log"></div>
-            </div>
 
-            <div class="suspect-board">
-                <div class="suspect-card">
-                    <h3>Weihnachtsmann</h3>
-                    <p>Status: Untersucht</p>
+            <!-- ERMITTLUNGSLOG -->
+            <section class="case-window">
+            </section>
 
-                    <label>
-                        <input type="checkbox">Ausschließen</label>
+            <!-- VERDÄCHTIGENAKTE -->
+            <section class="suspect-section">
+                <div class="dashboard-header">
+                    <h2>VERDÄCHTIGENAKTE</h2>
+                    <br>
+                    <span class="dashboard-eyebrow">4 AKTIVE VERDÄCHTIGE</span>
+                    <p>Analysieren Sie die vorliegenden Beweise und bestimmen
+                        Sie den Hauptverdächtigen hinter INCIDENT 2412.</p>
                 </div>
 
-                <div class="suspect-card">
-                    <h3>Chef-Elf</h3>
-                    <p>Status: Verdächtig</p>
+                <div class="investigation-progress">
+                    <div class="progress-bar">
+                        <div id="suspect-progress-fill" class="progress-fill">
+                        </div>
+                    </div>
+                    <span id="suspect-progress-text">Verdächtige ausgeschlossen</span>
                 </div>
 
-            </div>
+                <div class="investigation-chain">
+                    <h3>ERMITTLUNGSFORTSCHRITT</h3>
+                    <div id="investigation-chain"></div>
+                </div>
 
-            <div id="logbook-stats"></div>
-            <div id="investigation-log"></div>
+                <div class="suspect-board">
+                    <!-- SUBJEKT A -->
+                    <div class="suspect-card" id="suspect-a">
+                        <div class="suspect-layout">
+                            <div class="suspect-photo suspect-a"></div>
+                            <div class="suspect-content">
+                                <span class="alias">SUBJEKT A-17</span>
+                                <div class="access-bar">
+                                    <div class="access-fill medium"></div>
+                                </div>
+                                <div class="suspect-info-row">
+                                    <span>KLASSIFIZIERUNG</span>
+                                    <strong>BACKEND-ENTWICKLER</strong>
+                                </div>
+                                <div class="suspect-info-row">
+                                    <span>FACHBEREICH</span>
+                                    <strong>MONITORING</strong>
+                                </div>
+                                <div class="suspect-info-row">
+                                    <span>HINWEIS</span>
+                                    <strong>Beteiligung an internen<br>
+                                        Analysetools dokumentiert</strong>
+                                </div>
+                                <div class="suspect-info-row">
+                                    <span>ZUGRIFF</span>
+                                    <div class="suspect-value">
+                                        <strong>DIAGNOSESYSTEME</strong>
+                                        <strong>SERVERLOGS</strong>
+                                    </div>
+                                </div>
+                                <div class="suspect-info-row">
+                                    <span>RISIKO</span>
+                                    <strong class="threat-medium">MITTEL</strong>
+                                </div>
+                                <div class="suspect-info-row">
+                                    <span>STATUS</span>
+                                    <strong class="suspect-status">AKTIV</strong>
+                                </div>
+                                <div class="suspect-actions">
+                                    <button data-status="active">VERDÄCHTIG</button>
+                                    <button data-status="watch">BEOBACHTEN</button>
+                                    <button data-status="excluded">AUSSCHLIESSEN</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
 
-            <div class="board">
-                <div class="pin server">SERVERLOG</div>
-                <div class="pin elf">CHEF-ELF</div>
-                <div class="pin malware">CHRISTMAS.EXE</div>
-            </div>
 
-            <h3>Gesammelte Tokens</h3>
-            <div id="token-list"></div>
+                    <!-- SUBJEKT B -->
+                    <div class="suspect-card" id="suspect-b">
+                        <div class="suspect-layout">
+                            <div class="suspect-photo suspect-b"></div>
+                            <div class="suspect-content">
+                                <span class="alias">SUBJEKT B-03</span>
+                                <div class="access-bar">
+                                    <div class="access-fill high"></div>
+                                </div>
+                                <div class="suspect-info-row">
+                                    <span>KLASSIFIZIERUNG</span>
+                                    <strong>API-ENTWICKLER</strong>
+                                </div>
+                                <div class="suspect-info-row">
+                                    <span>FACHBEREICH</span>
+                                    <strong>AUTHENTIFIZIERUNG</strong>
+                                </div>
+                                <div class="suspect-info-row">
+                                    <span>HINWEIS</span>
+                                    <strong>Profil taucht im Vorfall auf</strong>
+                                </div>
+                                <div class="suspect-info-row">
+                                    <span>ZUGRIFF</span>
+                                    <div class="suspect-value">
+                                        <strong>SERVERLOGS</strong>
+                                        <strong>BENUTZERVERWALTUNG</strong>
+                                    </div>
+                                </div>
+                                <div class="suspect-info-row">
+                                    <span>RISIKO</span>
+                                    <strong class="threat-high">HOCH</strong>
+                                </div>
+                                <div class="suspect-info-row">
+                                    <span>STATUS</span>
+                                    <strong class="suspect-status">AKTIV</strong>
+                                </div>
+                                <div class="suspect-actions">
+                                    <button data-status="active">VERDÄCHTIG</button>
+                                    <button data-status="watch">BEOBACHTEN</button>
+                                    <button data-status="excluded">AUSSCHLIESSEN</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- SUBJEKT C -->
+                    <div class="suspect-card" id="suspect-c">
+                        <div class="suspect-layout">
+                            <div class="suspect-photo suspect-c"></div>
+                            <div class="suspect-content">
+                                <span class="alias">SUBJEKT C-21</span>
+                                <div class="access-bar">
+                                    <div class="access-fill medium"></div>
+                                </div>
+                                <div class="suspect-info-row">
+                                    <span>KLASSIFIZIERUNG</span>
+                                    <strong>SYSTEMADMINISTRATOR</strong>
+                                </div>
+                                <div class="suspect-info-row">
+                                    <span>FACHBEREICH</span>
+                                    <strong>BACKUP-SYSTEME</strong>
+
+                                </div>
+                                <div class="suspect-info-row">
+                                    <span>HINWEIS</span>
+                                    <strong>Mehrere Wiederherstellungen durchgeführt</strong>
+                                </div>
+                                <div class="suspect-info-row">
+                                    <span>ZUGRIFF</span>
+                                    <div class="suspect-value">
+                                        <strong>SERVERLOGS</strong>
+                                        <strong>RESTORE-PROZESSE</strong>
+                                        <strong>Legacy-Systeme</strong>
+                                    </div>
+                                </div>
+                                <div class="suspect-info-row">
+                                    <span>RISIKO</span>
+                                    <strong class="threat-medium">MITTEL</strong>
+                                </div>
+                                <div class="suspect-info-row">
+                                    <span>STATUS</span>
+                                    <strong class="suspect-status">AKTIV</strong>
+                                </div>
+                                <div class="suspect-actions">
+                                    <button data-status="active">VERDÄCHTIG</button>
+                                    <button data-status="watch">BEOBACHTEN</button>
+                                    <button data-status="excluded">AUSSCHLIESSEN</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- SUBJEKT D44 -->
+                    <div class="suspect-card" id="suspect-x">
+                        <div class="suspect-layout">
+                            <div class="suspect-photo suspect-x"></div>
+                            <div class="suspect-content">
+                                <span class="alias">SUBJEKT D-44</span>
+                                <div class="access-bar">
+                                    <div class="access-fill high"></div>
+                                </div>
+                                <div class="suspect-info-row">
+                                    <span>KLASSIFIZIERUNG</span>
+                                    <strong>SUPPORT-INGENIEUR</strong>
+                                </div>
+                                <div class="suspect-info-row">
+                                    <span>FACHBEREICH</span>
+                                    <strong>INTERNE TOOLS</strong>
+                                    <strong>SYSTEMWARTUNG</strong>
+                                    <strong>TECHNISCHER BETRIEB</strong>
+                                </div>
+                                <div class="suspect-info-row">
+                                    <span>HINWEIS</span>
+                                    <strong>Hat Zugriff auf interne Hilfswerkzeuge</strong>
+                                </div>
+                                <div class="suspect-info-row">
+                                    <span>ZUGRIFF</span>
+                                    <div class="suspect-value">
+                                        <strong>INTERNE TOOLS</strong>
+                                        <strong>SYSTEMWARTUNG</strong>
+                                        <strong>TECHNISCHER BETRIEB</strong>
+                                    </div>
+                                </div>
+                                <div class="suspect-info-row">
+                                    <span>RISIKO</span>
+                                    <strong class="threat-high">HOCH</strong>
+                                </div>
+                                <div class="suspect-info-row">
+                                    <span>STATUS</span>
+                                    <strong class="suspect-status">AKTIV</strong>
+                                </div>
+                                <div class="suspect-actions">
+                                    <button data-status="active">VERDÄCHTIG</button>
+                                    <button data-status="watch">BEOBACHTEN</button>
+                                    <button data-status="excluded">AUSSCHLIESSEN</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="suspect-actions">
+                        <button id="save-suspect" class="evidence-btn">VERDÄCHTIGEN AUSWÄHLEN</button>
+                    </div>
+            </section>
+
+            <!-- DIGITAL EVIDENCE BOARD -->
+            <section class="forensic-section">
+                <div class="forensic-heading">
+                    <div><span class="eyebrow">NORTHPOLE SYSTEMS // FORENSICS</span>
+                        <h2>DIGITAL EVIDENCE BOARD</h2>
+                        <p>Rekonstruktion des Sicherheitsvorfalls 2412</p>
+                    </div>
+
+                    <!-- FORTSCHRITT -->
+                    <div id="logbook-stats"></div>
+                    <div class="board-status">
+                        <span class="status-dot"></span>
+                        INVESTIGATION ACTIVE
+                    </div>
+                </div>
+
+                <!-- LEGENDE -->
+                <div class="board-legend">
+                    <span><i class="green"></i>Bestätigt</span>
+                    <span><i class="red"></i>Verdächtige Spur</span>
+                    <span><i class="orange"></i>Technische Analyse</span>
+                </div>
+
+                <!-- PINNWAND -->
+                <div class="board" id="evidence-board">
+                    <svg id="board-connections" aria-hidden="true"></svg>
+                    <div id="board-nodes"></div>
+                </div>
+
+                <!-- BEWEISDETAILS -->
+                <div class="evidence-detail" id="evidence-detail">
+                    <span class="detail-label">FORENSIC DATABASE</span>
+                    <h3>Keine Akte ausgewählt</h3>
+                    <p>Wähle ein freigeschaltetes Beweisstück auf der Pinnwand.</p>
+                </div>
+            </section>
+
+            <!-- GESAMMELTE TOKENS -->
+            <section class="token-section">
+                <h3>Gesammelte Tokens</h3>
+                <div id="token-list"></div>
+            </section>
 
         </main>
 
+
+        <!-- SYSTEM PANEL -->
         <aside class="system-panel">
             <h2>SYSTEM</h2>
             <div class="info-box">
                 <span>Current Day</span>
                 <strong id="current-day"></strong>
             </div>
-
             <div class="info-box" id="investigator-box">
                 <span>Ermittler</span>
                 <strong id="investigator-name">Unbekannt</strong>
@@ -90,20 +329,19 @@
 
             <div class="info-box">
                 <span>Status</span>
-                <strong>ACTIVE</strong>
+                <strong id="incident-status">ACTIVE</strong>
             </div>
 
             <div class="info-box">
                 <span>Next Case Unlock</span>
                 <strong id="countdown">Loading...</strong>
             </div>
-
         </aside>
+
+        <!-- BEWEISSTÜCK MODAL -->
         <div id="evidence-modal" class="modal hidden">
             <div class="modal-content">
-
                 <h2>BEWEISSTÜCKE</h2>
-
                 <p>Gefundene Codes eingeben</p>
 
                 <div class="evidence-inputs">
@@ -117,10 +355,10 @@
                     <button id="save-evidence" class="evidence-btn">SPEICHERN</button>
                     <button id="close-evidence" class="evidence-btn close-btn">SCHLIESSEN</button>
                 </div>
-
             </div>
         </div>
 
+        <!-- ERMITTLER MODAL -->
         <div id="investigator-modal" class="modal hidden">
             <div class="modal-content">
                 <h2>ERMITTLER PROFIL</h2>
@@ -132,7 +370,9 @@
             </div>
         </div>
 
+        <!-- TERMINAL -->
         <div id="terminal-resizer"></div>
+
         <footer class="terminal">
             <div class="terminal-window">
                 <pre id="terminal-output"></pre>
@@ -143,9 +383,10 @@
                 </div>
             </div>
         </footer>
-
     </div>
 
+
+    <!-- JAVASCRIPT -->
     <script type="module" src="js/logbook.js"></script>
 </body>
 
