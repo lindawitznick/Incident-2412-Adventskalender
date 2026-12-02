@@ -27,6 +27,12 @@ Ein interaktiver Adventskalender in Form einer Desktop-Anwendung, entwickelt mit
   </tr>
 </table>
 
+## Hinweis
+
+Alle in diesem Projekt verwendeten Namen, Unternehmen, Adressen, E-Mail-Adressen und Ereignisse sind frei erfunden.
+
+Ähnlichkeiten mit real existierenden Personen oder Organisationen sind zufällig und nicht beabsichtigt.
+
 ## Beschreibung
 
 Incident 2412 ist ein digitaler Adventskalender mit täglichen Rätseln, Aufgaben und Überraschungen. Der Nutzer kann jeden Tag ein neues Türchen öffnen und verschiedene Inhalte entdecken.
@@ -66,9 +72,3 @@ cd Incident-2412-Adventskalender
 npm install
 npm start
 
-
-## Hinweis
-
-Alle in diesem Projekt verwendeten Namen, Unternehmen, Adressen, E-Mail-Adressen und Ereignisse sind frei erfunden.
-
-Ähnlichkeiten mit real existierenden Personen oder Organisationen sind zufällig und nicht beabsichtigt.
