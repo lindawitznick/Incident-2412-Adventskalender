@@ -2,14 +2,28 @@
 
 Ein interaktiver Adventskalender in Form einer Desktop-Anwendung, entwickelt mit Electron, HTML, CSS und JavaScript.
 
-<h2>Hauptansicht</h2>
-<img src="assets/images/Screenshots/main_seite.png" width="900">
-
-<h2>Ermittler-Logbuch</h2>
-<img src="assets/images/Screenshots/ermittler_logbuch.png" width="900">
-
-<h2>Fallseite</h2>
-<img src="assets/images/Screenshots/Fall_seite.png" width="900">
+<table>
+  <tr>
+    <td align="center">
+      <img src="assets/images/Screenshots/main_seite.png" width="400"><br>
+      Hauptansicht
+    </td>
+    <td align="center">
+      <img src="assets/images/Screenshots/ermittler_logbuch.png" width="400"><br>
+      Ermittler-Logbuch
+    </td>
+  </tr>
+  <tr>
+    <td align="center">
+      <img src="assets/images/Screenshots/Fall_seite.png" width="400"><br>
+      Fallseite
+    </td>
+    <td align="center">
+      <img src="assets/images/Screenshots/ermittler_modal.png" width="400"><br>
+      Ermittler-Dialog
+    </td>
+  </tr>
+</table>
 
 ## Beschreibung
 
