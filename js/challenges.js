@@ -402,8 +402,7 @@ console.log(suspect.name.toUpperCase());
 
 ==================================
 
-Das Programm gibt den Namen des Hauptverdächtigen aus.
-
+Das Programm gibt den Namen des verwendeten Entwicklerprofils aus.
 Dieses Wort ist das CODEWORT für Umschlag 2.
 `,
 

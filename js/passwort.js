@@ -64,22 +64,18 @@ document.querySelectorAll(".t9-key").forEach(button => {
         }
 
         if (key === currentKey) {
-
             currentIndex++;
-
             if (currentIndex >= t9[key].length) {
                 currentIndex = 0;
             }
 
         } else {
             commitLetter();
-
             currentKey = key;
             currentIndex = 0;
         }
 
         const preview = t9[currentKey][currentIndex];
-
         display.textContent = word + "[" + preview + "]";
 
         clearTimeout(timeout);
@@ -113,47 +109,52 @@ document.getElementById("check-word").addEventListener("click", () => {
     commitLetter();
 
     if (word.toUpperCase() === "SOFA") {
+        let suspectResult = "";
+        const released = JSON.parse(localStorage.getItem("releasedSuspects") || "{}");
+
+        const c21Released = released["C-21"] === true;
+
+        if (c21Released) {
+            localStorage.setItem("investigationSuccess", "false");
+            suspectResult = `
+            <div class="final-report">
+        <h3>ERMITTLUNGSFEHLER</h3>
+        <p>SUBJEKT C-21 wurde freigelassen.</p>
+        <p>Die spätere Rekonstruktion bestätigt jedoch die Verantwortlichkeit</p>
+        <p><b>ALIAS: SANTA</b></p>
+        </div>`;
+        }
+
+        else {
+            localStorage.setItem("investigationSuccess", "true");
+            suspectResult = `
+            <div class="final-report">
+        <h3>ERMITTLUNG ERFOLGREICH</h3>
+        <p>SUBJEKT C-21 blieb bis zum Ende in Gewahrsam.</p>
+        <p>Die Auswertung aller Beweise bestätigt die Verantwortlichkeit.</p>
+        <p><b>ALIAS: SANTA</b></p>
+        </div>`;
+        }
+
         localStorage.setItem("incidentSolved", "true");
         localStorage.removeItem("decoderAttempts");
 
-        const suspect = localStorage.getItem("selectedSuspect");
-        let suspectResult = "";
-        if (suspect === "X") {
-              suspectResult =`  <p>
-            Hauptverdächtiger korrekt identifiziert.
-        </p>
-
-        <p>
-            SUBJEKT X wurde erfolgreich
-            rekonstruiert.
-        </p>`
-
-        } else {
-           suspectResult = `
-        <p>
-            Hauptverdächtiger falsch identifiziert.
-        </p>
-
-        <p>
-            Ihre Auswahl:
-            <strong>${suspect || "KEINE"}</strong>
-        </p>
-
-        <p>
-            Tatsächlicher Verantwortlicher:
-            <strong>SUBJEKT X</strong>
-        </p>`
-        }
-
         ergebnisText.innerHTML = `
+        <div class="final-report">
         <h2>INCIDENT 2412 GELÖST</h2>
-        ${suspectResult}
-        <p>CHRISTMAS.exe war kein Angriff</p>
-        <p>Das Geschenk befindet sich:</p>
-        
+        <div class="result-box">${suspectResult}</div>
+        <hr>
+        <h3>ABSCHLUSSBERICHT</h3>
+        <p>Die Analyse bestätigt, dass CHRISTMAS.exe nicht als klassischer Angriff entwickelt wurde</p>
+        <p>Das Programm diente dazu, falsche Spuren zu erzeugen und die eigentliche Identität von <strong>SANTA</strong> zu verschleiern</p>
+        <p>Die letzte Nachricht konnte erfolgreich rekonstruiert werden.</p>
+        <div class="final-label">
+        <span class="final-message">LETZTE NACHRICHT REKONSTRUIERT</span>
         <h1>UNTER DEM SOFA</h1>
-        <br>`;
 
+        <p>Der Fundort konnte erfolgreich entschlüsselt werden</p>                
+        </div>
+        </div>`;
 
     } else {
         decoderAttempts++;
@@ -165,21 +166,20 @@ document.getElementById("check-word").addEventListener("click", () => {
             localStorage.removeItem("decoderUnlocked");
             localStorage.removeItem("decoderAttempts");
 
-            ergebnisText.innerHTML = `<h2>ZUGRIFF GESPERRT</h2>
-        <p>
-            Zu viele Fehlversuche.</p>
-        <p>
-            Der Decoder wurde deaktiviert.
-        </p>
-        <p>
-            Kehren Sie zur Fallakte zurück.
-        </p>`;
+            ergebnisText.innerHTML = `
+            <div class"final-report">
+            <h2>ZUGRIFF GESPERRT</h2>
+        <p>Zu viele Fehlversuche.</p>
+        <p>Der Decoder wurde deaktiviert.</p>
+        <p>Kehren Sie zur Fallakte zurück.</p>
+        </div>`;
 
             ergebnisModal.classList.remove("hidden");
             return;
         }
 
         ergebnisText.innerHTML = `
+        <div class="final-report">
         <h2>ENTSCHLÜSSELUNG FEHLGESCHLAGEN</h2>
         
         <p> Das Wort wurde nicht erkannt</p>
@@ -189,11 +189,10 @@ document.getElementById("check-word").addEventListener("click", () => {
         
         <p>Überprüfen Sie erneut die Beweisstücke</p>
         
-        <h2>
-        <strong>${remaining}</strong>
-        Versuche übrig</h2>
+        <h2><strong>${remaining}</strong>Versuche übrig</h2>
         
-        <p>Selbstzerstörungscountdown läuft:  0:10</p>`
+        <p>Selbstzerstörungscountdown läuft:  0:10</p>
+        </div>`
 
     }
     ergebnisModal.classList.remove("hidden");

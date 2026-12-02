@@ -28,23 +28,45 @@ export function loadSidebarData() {
 
         if (incidentStatus) {
 
-            const solved = localStorage.getItem("incidentSolved");
-
-            if (solved === "true") {
-
-                incidentStatus.textContent = "SOLVED";
-
+            const incidentSolved = localStorage.getItem("incidentSolved") === "true";
+            const now = new Date();
+            const isDecember = now.getMonth() === 11;
+              
+            if (!isDecember) {
+                incidentStatus.textContent = "INACTIVE";
+                incidentStatus.style.color = "#fbff00";
+            }
+            else if (incidentSolved) {
+                incidentStatus.textContent = "CLOSED";
                 incidentStatus.style.color = "#00ff88";
-
             } else {
-
                 incidentStatus.textContent = "ACTIVE";
-
                 incidentStatus.style.color = "#ff204e";
             }
         }
     }
 }
+
+//------------------CURRENT DAY----------------------------
+const currentDayElement = document.getElementById("current-day");
+
+if (currentDayElement) {
+
+    const today = new Date();
+
+    currentDayElement.textContent =
+        today.toLocaleDateString(
+            "de-DE",
+            {
+                weekday: "short",
+                day: "2-digit",
+                month: "2-digit",
+                year: "numeric"
+            }
+        );
+}
+
+//---------------------------------------------------------------
 
 const evidence = JSON.parse(localStorage.getItem("evidence")) || [];
 
@@ -186,5 +208,30 @@ if (investigatorModal && investigatorBox) {
 
     });
 }
+
+
+//--------------COUNTDOWN---------------
+function updateCountdown() {
+
+    const now = new Date();
+    const nextUnlock = new Date();
+    nextUnlock.setHours(24, 0, 0, 0);
+
+    const diff = nextUnlock - now;
+    const hours = Math.floor(diff / (1000 * 60 * 60));
+    const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+    const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+    const countdown = document.getElementById("countdown");
+
+    if (countdown) {
+
+        countdown.textContent = `${hours}h ${minutes}m ${seconds}s`;
+
+    }
+
+}
+
+updateCountdown();
+setInterval(updateCountdown, 1000);
 
 

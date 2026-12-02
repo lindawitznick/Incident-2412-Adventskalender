@@ -10,7 +10,7 @@ const phases = [
         title: "SERVER PROTOCOL",
         range: [1, 6],
         color: "green",
-        description: "Manipulierte Serverprotokolle und das alte Entwicklerkonto."
+        description: "Manipulierte Serverprotokolle und das alte Entwicklerkonto"
     },
     {
         id: 2,
@@ -18,7 +18,7 @@ const phases = [
         title: "DEVELOPER IDENTITY",
         range: [7, 12],
         color: "red",
-        description: "Rekonstruktion der Entwicklerprofile und Identifizierung von DEV_03."
+        description: "Rekonstruktion der Entwicklerprofile und Identifizierung von DEV_03"
     },
     {
         id: 3,
@@ -26,7 +26,7 @@ const phases = [
         title: "SERVER ANALYSIS",
         range: [13, 18],
         color: "orange",
-        description: "Datenbank, API und Wiederherstellung des OBJECT-Datensatzes."
+        description: "Datenbank, API und Wiederherstellung des OBJECT-Datensatzes"
     },
     {
         id: 4,
@@ -34,7 +34,7 @@ const phases = [
         title: "FINAL RECONSTRUCTION",
         range: [19, 24],
         color: "red",
-        description: "Entschlüsselung der letzten Nachricht und Abschluss von Incident 2412."
+        description: "Entschlüsselung der letzten Nachricht und Abschluss von Incident 2412"
     }
 ];
 
@@ -189,8 +189,6 @@ function drawConnections() {
         const first = firstCard.getBoundingClientRect();
         const second = secondCard.getBoundingClientRect();
 
-        const boardRect = board.getBoundingClientRect();
-
         // Mittelpunkt der ersten Karte
         const x1 = first.left + first.width / 2 - boardRect.left;
         const y1 = first.top + first.height / 2 - boardRect.top;
@@ -224,6 +222,41 @@ function drawConnections() {
 function renderBoard() {
 
     const solved = getSolvedCases();
+    if (solved.includes(24) && !localStorage.getItem("token4")) {
+        localStorage.setItem("token4", "SANTA");
+    }
+
+    const releasedSuspects = JSON.parse(localStorage.getItem("releasedSuspects") || "{}");
+    Object.keys(releasedSuspects).forEach(suspect => {
+
+        const button = document.querySelector(`[data-suspect="${suspect}"]`);
+        if (!button) {
+            return;
+        }
+
+        const card = button.closest(".suspect-card");
+        if (card) {
+            card.classList.add("suspect-excluded");
+        }
+
+        button.disabled = true;
+        button.textContent = "FREIGELASSEN";
+        const status = card.querySelector(".release-status");
+
+        if (status) {
+            status.textContent = "FREIGELASSEN";
+        }
+    });
+
+    const releaseCount = Object.keys(releasedSuspects).length;
+    const releaseCounter = document.getElementById("release-counter-text");
+
+    if (releaseCounter) {
+
+        releaseCounter.textContent = `${releaseCount} / 3 Freilassungen durchgeführt`;
+    }
+
+
     nodes.replaceChildren();
     phases.forEach(phase => {
 
@@ -260,7 +293,7 @@ function renderBoard() {
 
         empty.className = "board-empty";
 
-        empty.textContent = "NO EVIDENCE FOUND // Solve your first case to begin the investigation.";
+        empty.textContent = "NO EVIDENCE FOUND // Solve your first case to begin the investigation";
         nodes.appendChild(empty);
     }
     // --------------------------------------------------
@@ -278,21 +311,20 @@ function renderBoard() {
 
     if (log) {
         if (solved.includes(6)) {
-
             const note = document.createElement("p");
-            note.textContent = "► ROOT-Analyse: SUBJEKT C-21 ausgeschlossen";
+            note.textContent = "► ROOT-Analyse: Der Täter verfügte über Administratorrechte";
             log.appendChild(note);
         }
         if (solved.includes(12)) {
 
             const note = document.createElement("p");
-            note.textContent = "► FISCHER-Profil: SUBJEKT B-03 ausgeschlossen";
+            note.textContent = "► Entwicklerprofil wurde vermutlich missbraucht";
             log.appendChild(note);
         }
 
         if (solved.includes(18)) {
             const note = document.createElement("p");
-            note.textContent = "► OBJECT-Rekonstruktion: SUBJEKT A-17 ausgeschlossen";
+            note.textContent = "► Kenntnisse über Logs, Authentifizierung und Backups festgestellt";
             log.appendChild(note);
         }
     }
@@ -367,14 +399,8 @@ if (typeof ResizeObserver !== "undefined") {
 //--------------------------------------------------
 //BEWEISKETTE
 //---------------------------------------------------
-function updateInvestigationChain(
-    solved
-) {
-
-    const chain =
-        document.getElementById(
-            "investigation-chain"
-        );
+function updateInvestigationChain(solved) {
+    const chain = document.getElementById("investigation-chain");
 
     if (!chain) {
         return;
@@ -382,147 +408,201 @@ function updateInvestigationChain(
 
     chain.replaceChildren();
 
-    if (
-        solved.includes(6)
-    ) {
+    if (solved.includes(6)) {
+        const item = document.createElement("div");
 
-        const item =
-            document.createElement(
-                "div"
-            );
-
-        item.className =
-            "chain-entry";
-
-        item.textContent =
-            "ROOT-ANALYSE → SUBJEKT C-21 ausgeschlossen";
-
-        chain.appendChild(
-            item
-        );
+        item.className = "chain-entry";
+        item.textContent = "ROOT-ANALYSE → Der Täter verfügte über Kenntnisse historischer Administratorkonten und nutzte einen veralteten Zugangsweg";
+        chain.appendChild(item);
     }
 
-    if (
-        solved.includes(12)
-    ) {
+    if (solved.includes(12)) {
+        const item = document.createElement("div");
 
-        const item =
-            document.createElement(
-                "div"
-            );
-
-        item.className =
-            "chain-entry";
-
-        item.textContent =
-            "FISCHER-PROFIL → SUBJEKT B-03 ausgeschlossen";
-
-        chain.appendChild(
-            item
-        );
+        item.className = "chain-entry";
+        item.textContent = "ENTWICKLERPROFIL → Das verwendete Profil wurde vermutlich nicht vom ursprünglichen Kontoinhaber eingesetzt";
+        chain.appendChild(item);
     }
 
-    if (
-        solved.includes(18)
-    ) {
+    if (solved.includes(18)) {
 
-        const item =
-            document.createElement(
-                "div"
-            );
+        const item = document.createElement("div");
 
-        item.className =
-            "chain-entry";
-
-        item.textContent =
-            "OBJECT-ANALYSE → SUBJEKT A-17 ausgeschlossen";
-
-        chain.appendChild(
-            item
-        );
+        item.className = "chain-entry";
+        item.textContent = "OBJECT-ANALYSE → Der Verantwortliche verfügte über Kenntnisse von Logsystemen, Benutzerkonten und Backup-Infrastrukturen";
+        chain.appendChild(item);
     }
 
-    if (
-        solved.includes(24)
-    ) {
-
-        const item =
-            document.createElement(
-                "div"
-            );
-
-        item.className =
-            "chain-entry";
-
-        item.textContent =
-            "LETZTE NACHRICHT → SUBJEKT X bestätigt";
-
-        chain.appendChild(
-            item
-        );
+    if (solved.includes(24)) {
+        const item = document.createElement("div");
+        item.className = "chain-entry";
+        item.textContent = "ABSCHLUSSBERICHT → Die Ermittlungen sind abgeschlossen. Treffen Sie Ihre endgültige Entscheidung";
+        chain.appendChild(item);
     }
 }
 
 const solved = getSolvedCases();
+
+function getCurrentWeek() {
+
+    const solvedCases = getSolvedCases();
+    if (solvedCases.includes(18))
+        return 3;
+
+    if (solvedCases.includes(12))
+        return 2;
+
+    if (solvedCases.includes(6))
+        return 1;
+
+    return 0;
+}
+
+//-----------------------------------------------
+// Update Clues
+//-----------------------------------------------
+function updateSuspectClues(solved) {
+
+    const clueA = document.getElementById("clue-a");
+    const clueB = document.getElementById("clue-b");
+    const clueC = document.getElementById("clue-c");
+    const clueD = document.getElementById("clue-d");
+
+    if (solved.includes(6)) {
+        clueC.textContent = "Arbeitet mit historischer Infrastruktur";
+        clueA.textContent = "War an mehreren Monitoring-Werkzeugen beteiligt";
+    }
+    if (solved.includes(12)) {
+        clueB.textContent = "Gefundenes Benutzerprofil könnte manipuliert worden sein";
+        clueD.textContent = "Betreut mehrere interne Werkzeuge";
+    }
+
+    if (solved.includes(18)) {
+        clueC.textContent = "Arbeitet regelmäßig mit Archiv- und Sicherungssystemen";
+        clueD.textContent = "Bisher keine direkten Hinweise auf Beteiligung an OBJECT";
+    }
+
+    if (solved.includes(24)) {
+        clueA.textContent = "Keine Verbindung zu Wiederherstellungsprozessen festgestellt.";
+        clueB.textContent = "Profilnutzung nicht ausreichend für Täterschaft.";
+        clueD.textContent = "Keine Beweise für Zugriff auf die relevanten Systembereiche.";
+        clueC.textContent = "Mehrere Hinweise weisen auf historische Systeme und Wiederherstellungen hin.";
+    }
+}
+//--------------------------------------------
+// Freilassungen speichern
+//-----------------------------------------------
+
+const releaseModal = document.getElementById("release-modal");
+const releaseText = document.getElementById("release-text");
+
+let pendingSuspect = null;
+
+document.querySelectorAll(".release-btn").forEach(button => {
+
+    button.addEventListener("click", () => {
+
+        const week = getCurrentWeek();
+
+        if (week === 0) {
+
+            alert(
+                "Die erste Freilassung wird nach Abschluss von ROOT freigeschaltet."
+            );
+
+            return;
+        }
+
+        const released = JSON.parse(
+            localStorage.getItem("releasedSuspects") || "{}"
+        );
+
+        const releaseCount =
+            Object.keys(released).length;
+
+        if (releaseCount >= week) {
+
+            alert(
+                "Für diese Ermittlungsphase wurde bereits eine Freilassung durchgeführt."
+            );
+
+            return;
+        }
+
+        pendingSuspect = button.dataset.suspect;
+
+        releaseText.innerHTML = `
+        <strong>FREILASSUNGSANTRAG</strong>
+        <br><br>
+        SUBJEKT ${pendingSuspect}
+        wird aus dem Gewahrsam entlassen.
+        <br><br>
+        Die Person kann später
+        nicht erneut festgesetzt werden.
+        <br><br>
+        Falls diese Person für
+        INCIDENT 2412 verantwortlich war,
+        gilt die Ermittlung als fehlgeschlagen.
+        <br><br>
+        Fortfahren?`;
+
+        releaseModal.classList.remove("hidden");
+    });
+
+});
+
+//---------------------------------------
+//Modal bestätigen
+//---------------------------------------
+
+document.getElementById("confirm-release").addEventListener("click", () => {
+
+    const week = getCurrentWeek();
+    const released = JSON.parse(localStorage.getItem("releasedSuspects") || "{}");
+
+    if (released[pendingSuspect]) {
+
+        alert("Dieser Verdächtige wurde bereits freigelassen");
+        return;
+    }
+
+    released[pendingSuspect] = true;
+    localStorage.setItem("releasedSuspects", JSON.stringify(released));
+
+    const card = document.querySelector(`[data-suspect="${pendingSuspect}"]`)
+        ?.closest(".suspect-card");
+
+    if (card) {
+
+        card.classList.add("suspect-excluded");
+
+        const releaseButton = card.querySelector(".release-btn");
+
+        if (releaseButton) {
+
+            releaseButton.disabled = true;
+            releaseButton.textContent = "FREIGELASSEN";
+        }
+    }
+    releaseModal.classList.add("hidden");
+
+    location.reload();
+});
+
+//---------------------------------------
+//Modal schließen
+//---------------------------------------
+document.getElementById("cancel-release").addEventListener("click", () => {
+
+    releaseModal.classList.add("hidden");
+});
+
 
 const investigationProgress = solved.filter(id => id === 6 || id === 12 || id === 18 || id === 24).length;
 
 // --------------------------------------------------
 // VERDÄCHTIGENAUSWAHL SPEICHERN
 // --------------------------------------------------
-
-document.querySelectorAll(".suspect-card").forEach(card => {
-
-    const buttons = card.querySelectorAll("[data-status]");
-
-    buttons.forEach(button => {
-
-        button.addEventListener("click", () => {
-            const status = button.dataset.status;
-            card.dataset.status = status;
-
-            localStorage.setItem(card.id, status);
-        });
-    });
-});
-
-
-function updateSuspectCard(card, status) {
-
-    card.classList.remove("is-active", "is-watch", "is-excluded");
-    card.classList.add(`is-${status}`);
-}
-
-document.querySelectorAll(".suspect-card").forEach(card => {
-
-    const buttons = card.querySelectorAll("[data-status]");
-
-    buttons.forEach(button => {
-        button.addEventListener("click", () => {
-
-            buttons.forEach(btn => {
-                btn.classList.remove("selected");
-            });
-
-            button.classList.add("selected");
-            const status = button.dataset.status;
-            localStorage.setItem(card.id, status);
-
-            updateSuspectCard(card, status);
-        });
-    });
-
-    const savedStatus = localStorage.getItem(card.id);
-    if (savedStatus) {
-        updateSuspectCard(card, savedStatus);
-
-        const activeButton = card.querySelector(`[data-status="${savedStatus}"]`);
-
-        if (activeButton) {
-            activeButton.classList.add("selected");
-        }
-    }
-});
 
 const progressFill = document.getElementById("suspect-progress-fill");
 const progressText = document.getElementById("suspect-progress-text");
@@ -535,13 +615,97 @@ if (progressFill) {
 
 if (progressText) {
 
-    progressText.textContent = `${investigationProgress} / 4 Hinweise ausgewertet`;
+    progressText.textContent = `${investigationProgress} / 4 Ermittlungsphasen abgeschlossen`;
+}
+
+
+//------------NEU---------------
+
+function updateInvestigatorNotes(solved) {
+
+    const notes = document.getElementById("investigator-notes");
+
+    if (!notes) {
+        return;
+    }
+
+    notes.innerHTML = "";
+
+    if (solved.includes(6)) {
+
+        notes.innerHTML += `
+            <div class="note-card">
+        <div class="note-title">INTERNE NOTIZ 01</div>
+        <div class="note-text">
+            Das verwendete Administratorkonto
+            stammt aus einer älteren
+            Systemgeneration.
+            <br><br>
+            Der Verantwortliche verfügt
+            vermutlich über Kenntnisse
+            historischer Systemstrukturen.
+        </div>
+    </div>`;
+    }
+
+    if (solved.includes(12)) {
+
+        notes.innerHTML += `
+            <div class="note-card">
+            <div class="note-title">INTERNE NOTIZ 02</div>
+            <div class="note-text">
+            Das verwendete Entwicklerprofil
+            wurde höchstwahrscheinlich
+            missbraucht.
+            <br><br>
+            Die auffälligste Spur
+            könnte bewusst gelegt worden sein.
+            </div>
+            </div>`;
+    }
+
+    if (solved.includes(18)) {
+
+        notes.innerHTML += `
+            <div class="note-card">
+            <div class="note-title">INTERNE NOTIZ 03</div>
+            <div class="note-text">
+            Die Rekonstruktion von OBJECT
+            zeigt Kenntnisse in mehreren
+            technischen Fachbereichen.
+            <br><br>
+            Der Verantwortliche hatte
+            vermutlich Zugriff auf Logs,
+            Authentifizierungssysteme
+            und Backup-Infrastrukturen.
+            </div>
+            </div>
+        `;
+    }
+    if (solved.includes(24)) {
+
+        notes.innerHTML += `
+            <div class="note-card">
+            <div class="note-title">INTERNE NOTIZ 04</div>
+            <div class="note-text">
+            Alle verfügbaren Hinweise
+            wurden ausgewertet.
+            <br><br>
+            Die Entscheidung über die
+            verbleibenden Verdächtigen
+            muss nun anhand der gesamten
+            Beweislage getroffen werden.
+        </div>
+        </div>`;
+    }
 }
 
 // --------------------------------------------------
 // INITIALISIERUNG
 // --------------------------------------------------
+updateInvestigatorNotes(solved);
 updateInvestigationChain(solved);
+updateSuspectClues(solved);
 renderBoard();
-
 loadSidebarData();
+

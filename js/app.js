@@ -30,8 +30,17 @@ const cases = [
     { id: 24, title: "Incident 2412", unlockDay: 24 }
 ];
 
-const currentDay = 24;
+//const currentDay = 24;
+const now = new Date();
 
+let currentDay = 0;
+
+if (now.getMonth() === 11 && now.getDate() <= 24) {
+    currentDay = now.getDate();
+}
+else if (now.getMonth() === 11 && now.getDate() > 24) {
+    currentDay = 24;
+}
 let currentChallenge = null;
 
 const caseCards = {};
@@ -195,7 +204,7 @@ AUTHORIZATION TOKEN:
 
 Melden Sie diesen Token dem Fallleiter.
 `;
-scrollTerminalToBottom();
+            scrollTerminalToBottom();
 
         } else if (currentChallenge.id === 12) {
             localStorage.setItem("token2", "DEV_03_FISCHER");
@@ -214,7 +223,7 @@ Zusätzlicher Hinweis gefunden:
 Die Herkunft dieses Begriffs ist derzeit unbekannt.
 
 Melden Sie DEV_03_FISCHER dem Fallleiter..`;
-scrollTerminalToBottom();
+            scrollTerminalToBottom();
 
         } else if (currentChallenge.id === 18) {
             localStorage.setItem("token3", "OBJECT_RESTORED");
@@ -229,8 +238,9 @@ FORENSIC TOKEN:
 >>OBJECT_RESTORED
 
 Melden Sie diesen Token dem Fallleiter.`;
-scrollTerminalToBottom();
+            scrollTerminalToBottom();
         } else if (currentChallenge.id === 24) {
+            localStorage.setItem("token4", "SANTA");
             output.textContent +=
 
                 `[INCIDENT CLOSED]
@@ -243,7 +253,7 @@ FINAL ACCESS CODE ACCEPTED.
 >>LOCATION UNLOCKED.
 
 MISSION COMPLETE.`;
-scrollTerminalToBottom();
+            scrollTerminalToBottom();
         } else {
 
             output.textContent += `
@@ -254,7 +264,7 @@ Antwort korrekt.
 
 Erkenntnis gespeichert.
 `;
-scrollTerminalToBottom();
+            scrollTerminalToBottom();
 
         }
     } else {
@@ -266,7 +276,7 @@ scrollTerminalToBottom();
 
 Falsche Antwort.
 `;
-scrollTerminalToBottom();
+        scrollTerminalToBottom();
         if (attempts === 2) {
             output.textContent += `
 
@@ -298,32 +308,11 @@ ${currentChallenge.hint}
 
 
 
-function updateCountdown() {
 
-    const now = new Date();
-    const nextUnlock = new Date();
-    nextUnlock.setHours(24, 0, 0, 0);
-
-    const diff = nextUnlock - now;
-    const hours = Math.floor(diff / (1000 * 60 * 60));
-    const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
-    const seconds = Math.floor((diff % (1000 * 60)) / 1000);
-    const countdown = document.getElementById("countdown");
-
-    if (countdown) {
-
-        countdown.textContent = `${hours}h ${minutes}m ${seconds}s`;
-
-    }
-
-}
-
-updateCountdown();
-setInterval(updateCountdown, 1000);
 
 const resizer = document.getElementById("terminal-resizer");
 
-const app = document.querySelector(".app");
+const appContainer = document.querySelector(".app");
 let isResizing = false;
 
 resizer.addEventListener("mousedown", () => {
@@ -343,26 +332,15 @@ document.addEventListener("mousemove", (event) => {
     const headerHeight = 70;
     const resizerHeight = 6;
 
-    let terminalHeight =
-        window.innerHeight - event.clientY;
+    let terminalHeight = window.innerHeight - event.clientY;
 
     const minTerminal = 220;
-    const maxTerminal =
-        window.innerHeight - 350;
+    const maxTerminal = window.innerHeight - 350;
 
-    terminalHeight =
-        Math.max(minTerminal,
-            Math.min(maxTerminal,
-                terminalHeight));
+    terminalHeight = Math.max(minTerminal, Math.min(maxTerminal, terminalHeight));
 
-    const contentHeight =
-        window.innerHeight
-        - headerHeight
-        - resizerHeight
-        - terminalHeight;
-
-    app.style.gridTemplateRows =
-        `
+    const contentHeight = window.innerHeight - headerHeight - resizerHeight - terminalHeight;
+    appContainer.style.gridTemplateRows = `
         ${headerHeight}px
         ${contentHeight}px
         ${resizerHeight}px

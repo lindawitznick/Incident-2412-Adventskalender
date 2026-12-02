@@ -61,10 +61,21 @@
                     <span id="suspect-progress-text">Verdächtige ausgeschlossen</span>
                 </div>
 
+                <div class="release-counter">
+                    <span id="release-counter-text">0 / 3 Freilassungen durchgeführt</span>
+                </div>
+
                 <div class="investigation-chain">
                     <h3>ERMITTLUNGSFORTSCHRITT</h3>
                     <div id="investigation-chain"></div>
                 </div>
+
+                <div class="investigator-notes-panel">
+                    <h3>INTERNE NOTIZEN</h3>
+                    <span class="dashboard-eyebrow">NUR FÜR ERMITTLER</span>
+                    <div id="investigator-notes" class="investigator-cards"></div>
+                </div>
+
 
                 <div class="suspect-board">
                     <!-- SUBJEKT A -->
@@ -100,19 +111,19 @@
                                     <span>RISIKO</span>
                                     <strong class="threat-medium">MITTEL</strong>
                                 </div>
+
                                 <div class="suspect-info-row">
-                                    <span>STATUS</span>
-                                    <strong class="suspect-status">AKTIV</strong>
+                                    <span>HINWEISE</span>
+                                    <strong id="clue-a" class="suspect-clue">Noch keine Erkenntnisse</strong>
                                 </div>
+
                                 <div class="suspect-actions">
-                                    <button data-status="active">VERDÄCHTIG</button>
-                                    <button data-status="watch">BEOBACHTEN</button>
-                                    <button data-status="excluded">AUSSCHLIESSEN</button>
+                                    <button class="release-btn" data-suspect="A-17">FREILASSEN</button>
+                                    <div class="release-status">IN GEWAHRSAM</div>
                                 </div>
                             </div>
                         </div>
                     </div>
-
 
                     <!-- SUBJEKT B -->
                     <div class="suspect-card" id="suspect-b">
@@ -147,13 +158,12 @@
                                     <strong class="threat-high">HOCH</strong>
                                 </div>
                                 <div class="suspect-info-row">
-                                    <span>STATUS</span>
-                                    <strong class="suspect-status">AKTIV</strong>
+                                    <span>HINWEISE</span>
+                                    <strong id="clue-b" class="suspect-clue">Noch keine Erkenntnisse</strong>
                                 </div>
                                 <div class="suspect-actions">
-                                    <button data-status="active">VERDÄCHTIG</button>
-                                    <button data-status="watch">BEOBACHTEN</button>
-                                    <button data-status="excluded">AUSSCHLIESSEN</button>
+                                    <button class="release-btn" data-suspect="B-03">FREILASSEN</button>
+                                    <div class="release-status">IN GEWAHRSAM</div>
                                 </div>
                             </div>
                         </div>
@@ -185,8 +195,8 @@
                                     <span>ZUGRIFF</span>
                                     <div class="suspect-value">
                                         <strong>SERVERLOGS</strong>
-                                        <strong>RESTORE-PROZESSE</strong>
-                                        <strong>Legacy-Systeme</strong>
+                                        <strong>BACKUP-SYSTEME</strong>
+                                        <strong>SYSTEMARCHIVE</strong>
                                     </div>
                                 </div>
                                 <div class="suspect-info-row">
@@ -194,13 +204,12 @@
                                     <strong class="threat-medium">MITTEL</strong>
                                 </div>
                                 <div class="suspect-info-row">
-                                    <span>STATUS</span>
-                                    <strong class="suspect-status">AKTIV</strong>
+                                    <span>HINWEISE</span>
+                                    <div id="clue-c" class="suspect-clue">Noch keine Erkenntnisse</div>
                                 </div>
                                 <div class="suspect-actions">
-                                    <button data-status="active">VERDÄCHTIG</button>
-                                    <button data-status="watch">BEOBACHTEN</button>
-                                    <button data-status="excluded">AUSSCHLIESSEN</button>
+                                    <button class="release-btn" data-suspect="C-21">FREILASSEN</button>
+                                    <div class="release-status">IN GEWAHRSAM</div>
                                 </div>
                             </div>
                         </div>
@@ -227,7 +236,7 @@
                                 </div>
                                 <div class="suspect-info-row">
                                     <span>HINWEIS</span>
-                                    <strong>Hat Zugriff auf interne Hilfswerkzeuge</strong>
+                                    <strong>Mehrere Systemwerkzeuge wurden zuletzt von D-44 betreut.</strong>
                                 </div>
                                 <div class="suspect-info-row">
                                     <span>ZUGRIFF</span>
@@ -242,21 +251,18 @@
                                     <strong class="threat-high">HOCH</strong>
                                 </div>
                                 <div class="suspect-info-row">
-                                    <span>STATUS</span>
-                                    <strong class="suspect-status">AKTIV</strong>
+                                    <span>HINWEISE</span>
+                                    <strong id="clue-d" class="suspect-clue">Noch keine Erkenntnisse</strong>
                                 </div>
                                 <div class="suspect-actions">
-                                    <button data-status="active">VERDÄCHTIG</button>
-                                    <button data-status="watch">BEOBACHTEN</button>
-                                    <button data-status="excluded">AUSSCHLIESSEN</button>
+                                    <button class="release-btn" data-suspect="D-44">FREILASSEN</button>
+                                    <div class="release-status">IN GEWAHRSAM</div>
+
                                 </div>
                             </div>
                         </div>
                     </div>
-
-                    <div class="suspect-actions">
-                        <button id="save-suspect" class="evidence-btn">VERDÄCHTIGEN AUSWÄHLEN</button>
-                    </div>
+                </div>
             </section>
 
             <!-- DIGITAL EVIDENCE BOARD -->
@@ -275,16 +281,8 @@
                     </div>
                 </div>
 
-                <!-- LEGENDE -->
-                <div class="board-legend">
-                    <span><i class="green"></i>Bestätigt</span>
-                    <span><i class="red"></i>Verdächtige Spur</span>
-                    <span><i class="orange"></i>Technische Analyse</span>
-                </div>
-
                 <!-- PINNWAND -->
                 <div class="board" id="evidence-board">
-                    <svg id="board-connections" aria-hidden="true"></svg>
                     <div id="board-nodes"></div>
                 </div>
 
@@ -296,10 +294,10 @@
                 </div>
             </section>
 
-            <!-- GESAMMELTE TOKENS -->
             <section class="token-section">
-                <h3>Gesammelte Tokens</h3>
-                <div id="token-list"></div>
+                <h3>GESAMMELTE TOKENS</h3>
+                <hr>
+                <div id="token-list" class="token-list-card"></div>
             </section>
 
         </main>
@@ -367,6 +365,16 @@
                 <br><br>
                 <button id="save-investigator" class="evidence-btn">SPEICHERN</button>
                 <button id="close-investigator" class="evidence-btn">SCHLIESSEN</button>
+            </div>
+        </div>
+
+        <!-- Modal zum Freilassen -->
+        <div id="release-modal" class="modal hidden">
+            <div class="modal-content">
+                <h2>FREILASSUNG BESTÄTIGEN</h2>
+                <p id="release-text"></p>
+                <button id="confirm-release" class="evidence-btn">JA</button>
+                <button id="cancel-release" class="evidence-btn">NEIN</button>
             </div>
         </div>
 

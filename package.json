@@ -1,0 +1,23 @@
+{
+  "name": "christmas-exe",
+  "version": "1.0.0",
+  "description": "Incident 2412",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "build": "electron-builder --win portable"
+  },
+  "devDependencies": {
+    "electron": "^45.4.1",
+    "electron-builder": "^26.18.0"
+  },
+  "build": {
+    "appId": "de.incident2412.app",
+    "productName": "INCIDENT 2412",
+    "win": {
+      "target": "portable",
+      "icon": "assets/icon.ico"
+    }
+  }
+}
+
