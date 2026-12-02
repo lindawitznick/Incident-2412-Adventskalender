@@ -40,3 +40,10 @@ git clone https://github.com/lindawitznick/Incident-2412-Adventskalender.git
 cd Incident-2412-Adventskalender
 npm install
 npm start
+
+
+## Hinweis
+
+Alle in diesem Projekt verwendeten Namen, Unternehmen, Adressen, E-Mail-Adressen und Ereignisse sind frei erfunden.
+
+Ähnlichkeiten mit real existierenden Personen oder Organisationen sind zufällig und nicht beabsichtigt.
