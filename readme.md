@@ -2,6 +2,8 @@
 
 Ein interaktiver Adventskalender in Form einer Desktop-Anwendung, entwickelt mit Electron, HTML, CSS und JavaScript.
 
+# Eindrücke
+
 <table>
   <tr>
     <td align="center">
