@@ -1,0 +1,18 @@
+CASEFILE 17 – Der letzte Commit
+Ziel: Die Commit-Historie eines Repositorys anzeigen.
+
+1) Lege ein kleines Test-Repository an (Terminal / Git Bash):
+
+   mkdir git-test
+   cd git-test
+   git init
+   echo "backup" > backup.txt
+   git add backup.txt
+   git commit -m "restore backup"
+
+2) Finde den Git-Befehl, der die Commit-Historie anzeigt.
+   Erscheint die Nachricht "restore backup" in der Ausgabe?
+
+(Falls Git noch nicht deinen Namen kennt:
+   git config user.name "Dein Name"
+   git config user.email "du@example.com" )
